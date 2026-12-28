@@ -1,0 +1,24 @@
+{
+  "name": "curveball",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Interactive AP Microeconomics and Macroeconomics notes, graphs and practice",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "node scripts/check-content.mjs"
+  },
+  "dependencies": {
+    "@fontsource/figtree": "^6.0.0",
+    "@fontsource/gabarito": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6"
+  }
+}
