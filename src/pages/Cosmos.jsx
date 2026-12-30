@@ -587,7 +587,7 @@ export default class Cosmos extends Component {
                   style={{
                     margin: '18px 0 0',
                     fontFamily: 'var(--display)',
-                    fontWeight: '700',
+                    fontWeight: 'var(--heavy)',
                     fontSize: '38px',
                     lineHeight: '1.05',
                   }}
@@ -722,7 +722,7 @@ export default class Cosmos extends Component {
                       style={{
                         margin: '4px 0 0',
                         fontFamily: 'var(--display)',
-                        fontWeight: '700',
+                        fontWeight: 'var(--heavy)',
                         fontSize: '30px',
                         lineHeight: '1.1',
                       }}
@@ -778,7 +778,7 @@ export default class Cosmos extends Component {
                   )}
                   {v.sel.hasLinks && (
                     <>
-                      <h3 style={{ margin: '28px 0 4px', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '21px' }}>
+                      <h3 style={{ margin: '28px 0 4px', fontFamily: 'var(--display)', fontWeight: 'var(--heavy)', fontSize: '21px' }}>
                         {v.sel.linkTitle}
                       </h3>
                       <ul style={{ listStyle: 'none', margin: '0', padding: '0' }}>
@@ -810,7 +810,7 @@ export default class Cosmos extends Component {
                   )}
                   {v.sel.canAdd && (
                     <>
-                      <h3 style={{ margin: '28px 0 8px', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '21px' }}>
+                      <h3 style={{ margin: '28px 0 8px', fontFamily: 'var(--display)', fontWeight: 'var(--heavy)', fontSize: '21px' }}>
                         Your ideas
                       </h3>
                       {v.mine.map((m, i1) => (

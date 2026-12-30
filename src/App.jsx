@@ -2,8 +2,6 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { canSave, useStore } from './lib/store.js';
 import Cosmos from './pages/Cosmos.jsx';
 
-// Only the private preview is built with this switched on.
-const FontLab = import.meta.env.VITE_FONT_LAB ? lazy(() => import('./components/FontLab.jsx')) : null;
 
 const pages = {
   cosmos: { name: 'Explore', title: 'Idea cosmos', Page: Cosmos },
@@ -89,11 +87,6 @@ export default function App() {
           <Page key={page} id={id} />
         </Suspense>
       </div>
-      {FontLab && (
-        <Suspense>
-          <FontLab />
-        </Suspense>
-      )}
       <footer className="foot">
         AP is a trademark of the College Board, which is not affiliated with this site and does not endorse it. Your notes stay in this
         browser.

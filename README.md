@@ -61,6 +61,6 @@ After editing, run `npm run check`. It makes sure every section is complete and 
 
 ## Credits
 
-Built with React and Vite. Fonts: Figtree and Gabarito, both under the SIL Open Font License.
+Built with React and Vite. Fonts: Figtree and Source Serif 4, both under the SIL Open Font License.
 
 AP is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.

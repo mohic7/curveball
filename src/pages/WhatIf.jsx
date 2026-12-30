@@ -285,7 +285,7 @@ export default class WhatIf extends Component {
           }}
         >
           <main style={{ maxWidth: '1280px', margin: '0 auto', boxSizing: 'border-box', padding: '28px var(--side) 40px' }}>
-            <h1 style={{ margin: '0', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '48px', lineHeight: '1.05' }}>
+            <h1 style={{ margin: '0', fontFamily: 'var(--display)', fontWeight: 'var(--heavy)', fontSize: '48px', lineHeight: '1.05' }}>
               What happens if {v.title}?
             </h1>
             <p style={{ margin: '10px 0 0', fontSize: '18px', maxWidth: '640px' }}>
@@ -331,7 +331,7 @@ export default class WhatIf extends Component {
                     }}
                   >
                     <h2
-                      style={{ margin: '0', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '23px', lineHeight: '1.15' }}
+                      style={{ margin: '0', fontFamily: 'var(--display)', fontWeight: 'var(--heavy)', fontSize: '23px', lineHeight: '1.15' }}
                     >
                       {s.name}
                     </h2>

@@ -132,7 +132,7 @@ export default class DrawIt extends Component {
           <main style={{ maxWidth: '1280px', margin: '0 auto', boxSizing: 'border-box', padding: '28px var(--side) 40px' }}>
             <ViewTabs group="practice" here="draw" />
             <p className="soft" style={{ marginTop: '18px' }}>{v.number}</p>
-            <h1 style={{ margin: '0', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '42px', lineHeight: '1.05' }}>
+            <h1 style={{ margin: '0', fontFamily: 'var(--display)', fontWeight: 'var(--heavy)', fontSize: '42px', lineHeight: '1.05' }}>
               {v.q.name}
             </h1>
             <p style={{ margin: '12px 0 0', fontSize: '20px', lineHeight: '1.4', maxWidth: '820px' }}>{v.q.text}</p>
@@ -276,7 +276,7 @@ export default class DrawIt extends Component {
                   style={{
                     margin: '26px 0 0',
                     fontFamily: 'var(--display)',
-                    fontWeight: '700',
+                    fontWeight: 'var(--heavy)',
                     fontSize: '28px',
                     lineHeight: '1.15',
                   }}

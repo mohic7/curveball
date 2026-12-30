@@ -125,7 +125,7 @@ export default class HeatMap extends Component {
         >
           <main style={{ maxWidth: '1280px', margin: '0 auto', boxSizing: 'border-box', padding: '28px var(--side) 40px' }}>
             <ViewTabs group="graphs" here="heat-map" />
-            <h1 style={{ margin: '20px 0 0', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '42px', lineHeight: '1.05' }}>
+            <h1 style={{ margin: '20px 0 0', fontFamily: 'var(--display)', fontWeight: 'var(--heavy)', fontSize: '42px', lineHeight: '1.05' }}>
               Where is the profit hottest?
             </h1>
             <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#B4B8D6', maxWidth: '680px' }}>
@@ -218,7 +218,7 @@ export default class HeatMap extends Component {
                   <div
                     style={{
                       fontFamily: 'var(--display)',
-                      fontWeight: '700',
+                      fontWeight: 'var(--heavy)',
                       fontSize: '60px',
                       lineHeight: '1.05',
                       fontVariantNumeric: 'tabular-nums',
