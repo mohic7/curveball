@@ -1,5 +1,6 @@
 import { Component, Fragment } from 'react';
-import { links, units } from '../lib/course.js';
+import Figure from '../components/Figure.jsx';
+import { graphByKey, graphsFor, links, sectionById, units } from '../lib/course.js';
 import { getState, newId, update } from '../lib/store.js';
 import ViewTabs from '../components/ViewTabs.jsx';
 
@@ -22,6 +23,7 @@ export default class Cosmos extends Component {
       draft: '',
       ideas: getState().ideas.filter((d) => this.by[d.of]),
     };
+    if (this.by[props.id]) this.start = props.id;
   }
   build() {
     // Where each galaxy sits: Micro on the left, Macro on the right.
@@ -97,10 +99,40 @@ export default class Cosmos extends Component {
       return { cx: 0, cy: 0, cz: 0, R, A, h: (r(i, 3) - 0.5) * 1300, w: 0.012, s: 0.6 + r(i, 4) * 1.3, k: 2, b: 0.2 + r(i, 5) * 0.5 };
     });
   }
-  all() {
+  // Graphs only appear around the topic you are looking at, so the sky stays quiet.
+  graphNodes(sel) {
+    const of = sel.startsWith('g:') ? sel.split('@')[1] : sel;
+    const p = this.by[of];
+    if (!p || p.kind !== 'topic') return [];
+    const list = graphsFor(of);
+    const near = [...list.filter((g) => g.must), ...list.filter((g) => !g.must)].slice(0, 6);
+    const picked = sel.startsWith('g:') && list.find((g) => sel === `g:${g.key}@${of}`);
+    if (picked && !near.includes(picked)) near[near.length - 1] = picked;
+    return near.map((g, i) => {
+      const a = p.a + (i - (near.length - 1) / 2) * 0.62;
+      return {
+        id: `g:${g.key}@${of}`,
+        kind: 'graph',
+        key: g.key,
+        of,
+        c: p.c,
+        u: p.u,
+        name: g.name,
+        text: g.see,
+        where: 'Graph',
+        x: p.x + Math.cos(a) * 175,
+        y: p.y + Math.sin(a) * 135,
+        z: p.z * (i % 2 ? 0.6 : 1.3),
+      };
+    });
+  }
+  all(sel = this.state.sel) {
     const seen = {};
+    const graphs = this.graphNodes(sel);
+    const far = graphs.length ? 1.55 : 1;
     return [
       ...this.nodes,
+      ...graphs,
       ...this.state.ideas.map((d) => {
         const p = this.by[d.of],
           k = (seen[d.of] = (seen[d.of] || 0) + 1),
@@ -110,8 +142,8 @@ export default class Cosmos extends Component {
           kind: 'idea',
           c: p.c,
           u: p.u,
-          x: p.x + Math.cos(a) * 185,
-          y: p.y + Math.sin(a) * 130,
+          x: p.x + Math.cos(a) * 185 * (graphs[0]?.of === d.of ? far : 1),
+          y: p.y + Math.sin(a) * 130 * (graphs[0]?.of === d.of ? far : 1),
           z: p.z * 1.05,
           where: 'Your idea',
           text: 'Branched from ' + p.name + '.',
@@ -120,7 +152,7 @@ export default class Cosmos extends Component {
     ];
   }
   find(id) {
-    return this.all().find((n) => n.id === id);
+    return this.all(id).find((n) => n.id === id);
   }
   componentDidMount() {
     this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -141,6 +173,10 @@ export default class Cosmos extends Component {
       this.raf = requestAnimationFrame(tick);
     };
     this.raf = requestAnimationFrame(tick);
+    if (this.start) this.go(this.start);
+  }
+  componentDidUpdate(before) {
+    if (before.id !== this.props.id && this.by[this.props.id]) this.go(this.props.id);
   }
   componentWillUnmount() {
     cancelAnimationFrame(this.raf);
@@ -260,8 +296,10 @@ export default class Cosmos extends Component {
     };
     for (const n of N) {
       if (n.kind === 'topic') line(pos['u' + n.u], pos[n.id], n.c === 'Micro' ? '#7DA6FF' : '#C79BFF', au === n.u ? 0.7 : 0, 1.8, 0.1);
+      if (n.kind === 'graph') line(pos[n.of], pos[n.id], '#8FE3F5', sel === n.of || sel === n.id ? 0.75 : 0.3, 1.8, 0.1);
       if (n.kind === 'idea') line(pos[n.of], pos[n.id], '#F3B4E2', au === n.u ? 0.8 : 0, 1.8, -0.14);
     }
+    if (cur?.kind === 'graph') for (const id of [graphByKey[cur.key].home, ...graphByKey[cur.key].also]) if (id !== cur.of) line(pos[sel], pos[id], '#FFFFFF', 0.85, 1.8, 0.14);
     for (const [a, b] of this.links) {
       const on = sel === a || sel === b;
       line(pos[a], pos[b], on ? '#FFFFFF' : '#8E96D6', on ? 0.85 : 0, 1.8, 0.18);
@@ -274,7 +312,10 @@ export default class Cosmos extends Component {
       g.globalAlpha = lit ? 1 : au < 0 ? 0.55 : 0.18;
       g.fillStyle = n.kind === 'idea' ? '#F3B4E2' : n.kind === 'unit' ? '#FFFFFF' : n.c === 'Micro' ? '#A9C2FF' : '#DDBDFF';
       g.beginPath();
-      g.arc(p[0], p[1], r, 0, 6.3);
+      if (n.kind === 'graph') {
+        g.fillStyle = '#8FE3F5';
+        g.rect(p[0] - r, p[1] - r, r * 2, r * 2);
+      } else g.arc(p[0], p[1], r, 0, 6.3);
       g.fill();
       g.globalAlpha = lit ? 0.13 : 0;
       g.beginPath();
@@ -292,7 +333,7 @@ export default class Cosmos extends Component {
     g.globalAlpha = 1;
     this.spots = pos;
     const taken = [],
-      rank = (id) => (id === sel ? -1e6 : pos[id] ? pos[id][3] : 1e6);
+      rank = (id) => (id === sel ? -1e6 : id.startsWith('g:') ? -1e5 : pos[id] ? pos[id][3] : 1e6);
     [...this.stage.querySelectorAll('[data-n]')]
       .sort((a, b) => rank(a.dataset.n) - rank(b.dataset.n))
       .forEach((el) => {
@@ -327,7 +368,7 @@ export default class Cosmos extends Component {
     const { draft, sel, ideas } = this.state,
       n = this.find(sel),
       t = draft.trim();
-    if (!t || !n || n.kind === 'unit') return;
+    if (!t || !n || n.kind === 'unit' || n.kind === 'graph') return;
     this.saveIdeas([...ideas, { id: newId(), name: t, of: n.kind === 'idea' ? n.of : n.id }], { draft: '' });
   }
   saveIdeas(ideas, more = {}) {
@@ -349,6 +390,10 @@ export default class Cosmos extends Component {
         });
     else if (n && n.kind === 'unit')
       links = this.nodes.filter((v) => v.kind === 'topic' && v.u === n.u).map((v) => ({ name: v.name, why: '', go: () => this.go(v.id) }));
+    else if (n && n.kind === 'graph') {
+      const g = graphByKey[n.key];
+      links = [g.home, ...g.also].map((id) => ({ name: this.by[id].name, why: sectionById[id].where, go: () => this.go(id) }));
+    }
     const info = n || {};
     return {
       stageRef: this.stageRef,
@@ -358,7 +403,7 @@ export default class Cosmos extends Component {
       draft,
       picked: !!n,
       title: n ? (n.kind === 'unit' ? n.name : this.by['u' + n.u].name) : 'Fly through the ideas',
-      hint: n ? 'Choose a star to see what it connects to.' : 'Blue is Micro, purple is Macro. Choose a galaxy to fly in.',
+      hint: n ? 'Stars are topics. Squares are graphs. Choose one to follow it.' : 'Blue is Micro, purple is Macro. Choose a galaxy to fly in.',
       nodes: N.map((v) => ({
         id: v.id,
         name: v.name,
@@ -369,14 +414,16 @@ export default class Cosmos extends Component {
         weight: v.kind === 'unit' ? 700 : 600,
         glow: v.id === sel ? 'none' : '0 0 4px #07080F, 0 0 8px #07080F, 0 1px 12px #07080F',
         bg: v.id === sel ? '#A9B5FF' : 'transparent',
-        ink: v.id === sel ? '#0C0D16' : v.kind === 'idea' ? '#F8CDEB' : '#F2F2FC',
+        ink: v.id === sel ? '#0C0D16' : v.kind === 'graph' ? '#BDEFFA' : v.kind === 'idea' ? '#F8CDEB' : '#F2F2FC',
       })),
+      graphs: n?.kind === 'topic' ? graphsFor(sel).map((g) => ({ name: g.name, go: () => this.go(`g:${g.key}@${sel}`) })) : [],
       sel: {
         ...info,
+        isGraph: n?.kind === 'graph',
         isTopic: !!n && n.kind === 'topic',
         hasLinks: links.length > 0,
-        linkTitle: n?.kind === 'unit' ? 'Stars in this galaxy' : 'Connected to',
-        canAdd: !!n && n.kind !== 'unit',
+        linkTitle: n?.kind === 'unit' ? 'Stars in this galaxy' : n?.kind === 'graph' ? 'Topics that use it' : 'Connected to',
+        canAdd: !!n && n.kind !== 'unit' && n.kind !== 'graph',
       },
       links,
       mine: ideas
@@ -471,7 +518,7 @@ export default class Cosmos extends Component {
             boxSizing: 'border-box',
             background: '#07080F',
             color: '#E8E9F5',
-            fontFamily: 'Figtree, system-ui, sans-serif',
+            fontFamily: 'var(--text)',
             fontSize: '16px',
             lineHeight: '1.45',
             display: 'flex',
@@ -539,7 +586,7 @@ export default class Cosmos extends Component {
                 <h1
                   style={{
                     margin: '18px 0 0',
-                    fontFamily: 'Gabarito, sans-serif',
+                    fontFamily: 'var(--display)',
                     fontWeight: '700',
                     fontSize: '38px',
                     lineHeight: '1.05',
@@ -674,7 +721,7 @@ export default class Cosmos extends Component {
                     <h2
                       style={{
                         margin: '4px 0 0',
-                        fontFamily: 'Gabarito, sans-serif',
+                        fontFamily: 'var(--display)',
                         fontWeight: '700',
                         fontSize: '30px',
                         lineHeight: '1.1',
@@ -705,9 +752,33 @@ export default class Cosmos extends Component {
                       </a>
                     </>
                   )}
+                  {v.sel.isGraph && (
+                    <>
+                      <div style={{ marginTop: '16px' }}>
+                        <Figure name={v.sel.key} />
+                      </div>
+                      <a className="button link-button" href={`#/graph-library/${v.sel.key}`}>
+                        Draw it step by step
+                      </a>
+                    </>
+                  )}
+                  {v.graphs.length > 0 && (
+                    <>
+                      <h3 style={{ margin: '28px 0 4px', fontSize: '21px' }}>Graphs</h3>
+                      <ul className="plain">
+                        {v.graphs.map((k) => (
+                          <li key={k.name}>
+                            <button className="link" onClick={k.go}>
+                              {k.name}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
                   {v.sel.hasLinks && (
                     <>
-                      <h3 style={{ margin: '28px 0 4px', fontFamily: 'Gabarito, sans-serif', fontWeight: '700', fontSize: '21px' }}>
+                      <h3 style={{ margin: '28px 0 4px', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '21px' }}>
                         {v.sel.linkTitle}
                       </h3>
                       <ul style={{ listStyle: 'none', margin: '0', padding: '0' }}>
@@ -739,7 +810,7 @@ export default class Cosmos extends Component {
                   )}
                   {v.sel.canAdd && (
                     <>
-                      <h3 style={{ margin: '28px 0 8px', fontFamily: 'Gabarito, sans-serif', fontWeight: '700', fontSize: '21px' }}>
+                      <h3 style={{ margin: '28px 0 8px', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '21px' }}>
                         Your ideas
                       </h3>
                       {v.mine.map((m, i1) => (

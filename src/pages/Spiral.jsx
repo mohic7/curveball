@@ -280,7 +280,7 @@ export default class Spiral extends Component {
             boxSizing: 'border-box',
             background: '#0C0D16',
             color: '#E8E9F5',
-            fontFamily: 'Figtree, system-ui, sans-serif',
+            fontFamily: 'var(--text)',
             fontSize: '16px',
             lineHeight: '1.45',
           }}
@@ -317,7 +317,7 @@ export default class Spiral extends Component {
                     style={{
                       margin: '18px 0 0',
                       maxWidth: '290px',
-                      fontFamily: 'Gabarito, sans-serif',
+                      fontFamily: 'var(--display)',
                       fontWeight: '700',
                       fontSize: '40px',
                       lineHeight: '1.05',
@@ -421,7 +421,7 @@ export default class Spiral extends Component {
                   <strong
                     style={{
                       display: 'block',
-                      fontFamily: 'Gabarito, sans-serif',
+                      fontFamily: 'var(--display)',
                       fontSize: '26px',
                       fontWeight: '700',
                       lineHeight: '1.15',
@@ -516,7 +516,7 @@ export default class Spiral extends Component {
                   </Fragment>
                 ))}
               </div>
-              <h2 style={{ margin: '28px 0 6px', fontFamily: 'Gabarito, sans-serif', fontWeight: '700', fontSize: '24px' }}>
+              <h2 style={{ margin: '28px 0 6px', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '24px' }}>
                 {v.listTitle}
               </h2>
               <ul style={{ listStyle: 'none', margin: '0', padding: '0' }}>

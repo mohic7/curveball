@@ -3,6 +3,8 @@ import { micro } from '../data/micro.js';
 import { macro } from '../data/macro.js';
 import { links as rawLinks } from '../data/links.js';
 
+import { library } from '../data/library.js';
+
 const build = (units, course) =>
   units.map((u) => {
     const id = `${course.toLowerCase()}-${u.n}`;
@@ -44,4 +46,15 @@ const words = {
 export const playFor = (id) => {
   const page = Object.keys(play).find((p) => play[p].includes(id));
   return page && { href: `#/${page}`, text: words[page] };
+};
+
+// Graphs that help with a section. Its own come first, then ones it shares.
+export const graphsFor = (id) => [...library.filter((g) => g.home === id), ...library.filter((g) => g.also.includes(id))];
+export const graphByKey = Object.fromEntries(library.map((g) => [g.key, g]));
+
+// Graphs next to this one: same section first, then sections it is linked to.
+export const nearGraphs = (g) => {
+  const linked = links.filter((l) => l.includes(g.home)).map((l) => (l[0] === g.home ? l[1] : l[0]));
+  const near = [g.home, ...g.also, ...linked].flatMap((id) => library.filter((x) => x.home === id));
+  return [...new Set(near)].filter((x) => x !== g).slice(0, 6);
 };

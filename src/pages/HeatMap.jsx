@@ -118,14 +118,14 @@ export default class HeatMap extends Component {
             boxSizing: 'border-box',
             background: '#0C0D16',
             color: '#E8E9F5',
-            fontFamily: 'Figtree, system-ui, sans-serif',
+            fontFamily: 'var(--text)',
             fontSize: '16px',
             lineHeight: '1.45',
           }}
         >
           <main style={{ maxWidth: '1280px', margin: '0 auto', boxSizing: 'border-box', padding: '28px var(--side) 40px' }}>
             <ViewTabs group="graphs" here="heat-map" />
-            <h1 style={{ margin: '20px 0 0', fontFamily: 'Gabarito, sans-serif', fontWeight: '700', fontSize: '42px', lineHeight: '1.05' }}>
+            <h1 style={{ margin: '20px 0 0', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '42px', lineHeight: '1.05' }}>
               Where is the profit hottest?
             </h1>
             <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#B4B8D6', maxWidth: '680px' }}>
@@ -217,7 +217,7 @@ export default class HeatMap extends Component {
                   <span style={{ color: '#B4B8D6' }}>{v.word} per day</span>
                   <div
                     style={{
-                      fontFamily: 'Gabarito, sans-serif',
+                      fontFamily: 'var(--display)',
                       fontWeight: '700',
                       fontSize: '60px',
                       lineHeight: '1.05',

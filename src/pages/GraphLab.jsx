@@ -186,14 +186,14 @@ export default class GraphLab extends Component {
             boxSizing: 'border-box',
             background: '#0C0D16',
             color: '#E8E9F5',
-            fontFamily: 'Figtree, system-ui, sans-serif',
+            fontFamily: 'var(--text)',
             fontSize: '16px',
             lineHeight: '1.45',
           }}
         >
           <main style={{ maxWidth: '1280px', margin: '0 auto', boxSizing: 'border-box', padding: '28px var(--side) 40px' }}>
             <ViewTabs group="graphs" here="graphs" />
-            <h1 style={{ margin: '20px 0 0', fontFamily: 'Gabarito, sans-serif', fontWeight: '700', fontSize: '42px', lineHeight: '1.05' }}>
+            <h1 style={{ margin: '20px 0 0', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '42px', lineHeight: '1.05' }}>
               The market for coffee
             </h1>
             <p style={{ margin: '8px 0 0', fontSize: '18px' }}>Drag either curve, or use the sliders. Everything else follows.</p>
@@ -341,7 +341,7 @@ export default class GraphLab extends Component {
                           ></span>
                           {s.name}
                         </div>
-                        <div style={{ fontFamily: 'Gabarito, sans-serif', fontWeight: '700', fontSize: '28px', lineHeight: '1.2' }}>
+                        <div style={{ fontFamily: 'var(--display)', fontWeight: '700', fontSize: '28px', lineHeight: '1.2' }}>
                           {s.value}
                         </div>
                       </div>
@@ -375,7 +375,7 @@ export default class GraphLab extends Component {
                 {v.t0 && (
                   <>
                     <section aria-label="Notes" style={{ background: '#2B2656', padding: '22px', borderRadius: '4px 4px 28px 4px' }}>
-                      <h2 style={{ margin: '0', fontFamily: 'Gabarito, sans-serif', fontWeight: '700', fontSize: '24px' }}>
+                      <h2 style={{ margin: '0', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '24px' }}>
                         Notes on this graph
                       </h2>
                       <label htmlFor="note" style={{ display: 'block', marginTop: '10px' }}>
@@ -450,7 +450,7 @@ export default class GraphLab extends Component {
                 {v.t1 && (
                   <>
                     <section aria-label="Quick check">
-                      <h2 style={{ margin: '0', fontFamily: 'Gabarito, sans-serif', fontWeight: '700', fontSize: '24px' }}>Quick check</h2>
+                      <h2 style={{ margin: '0', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '24px' }}>Quick check</h2>
                       <p style={{ margin: '8px 0 12px' }}>A frost damages coffee crops. What happens to the equilibrium?</p>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                         {v.answers.map((a, i1) => (

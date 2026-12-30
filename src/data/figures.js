@@ -4,44 +4,44 @@
 // line(f, from, to, colour, label, options)   options: dash, at [q, p], end ('start' puts the label at the left)
 // Colours: d demand blue, s supply lilac, c cyan, k pink, w white
 
-const line = (f, from, to, colour, label, o = {}) => ({ f, from, to, colour, label, ...o });
-const vertical = (q, colour, label, o = {}) => ({ q, colour, label, ...o });
-const area = (points, colour) => ({ points, colour });
-const point = (q, p, o = {}) => ({ q, p, ...o });
-const graph = (alt, y, x, parts) => ({ type: 'graph', alt, y, x, ...parts });
-const formula = (rows, example) => ({ type: 'formula', rows, example });
-const cards = (items) => ({ type: 'cards', items });
-const table = (columns, rows, note) => ({ type: 'table', columns, rows, note });
+export const line = (f, from, to, colour, label, o = {}) => ({ f, from, to, colour, label, ...o });
+export const vertical = (q, colour, label, o = {}) => ({ q, colour, label, ...o });
+export const area = (points, colour) => ({ points, colour });
+export const point = (q, p, o = {}) => ({ q, p, ...o });
+export const graph = (alt, y, x, parts) => ({ type: 'graph', alt, y, x, ...parts });
+export const formula = (rows, example) => ({ type: 'formula', rows, example });
+export const cards = (items) => ({ type: 'cards', items });
+export const table = (columns, rows, note) => ({ type: 'table', columns, rows, note });
 
-const flat = (p) => () => p;
-const D = (q) => 90 - 0.8 * q;
-const S = (q) => 10 + 0.8 * q;
-const up = (f, n) => (q) => f(q) + n;
+export const flat = (p) => () => p;
+export const D = (q) => 90 - 0.8 * q;
+export const S = (q) => 10 + 0.8 * q;
+export const up = (f, n) => (q) => f(q) + n;
 
 // Competitive firm: fixed cost 900
 export const AVC = (q) => 40 - q + 0.012 * q * q;
 export const MC = (q) => 40 - 2 * q + 0.036 * q * q;
 export const ATC = (q) => AVC(q) + 900 / q;
 // Monopoly: total cost 500 + 10q + 0.2q²
-const mMC = (q) => 10 + 0.4 * q;
-const mATC = (q) => 500 / q + 10 + 0.2 * q;
-const mMR = (q) => 90 - 1.6 * q;
+export const mMC = (q) => 10 + 0.4 * q;
+export const mATC = (q) => 500 / q + 10 + 0.2 * q;
+export const mMR = (q) => 90 - 1.6 * q;
 // Economy
-const AD = (q) => 88 - 0.8 * q;
-const SRAS = (q) => 0.8 * q;
+export const AD = (q) => 88 - 0.8 * q;
+export const SRAS = (q) => 0.8 * q;
 
 const qAt = (price) => (2 + Math.sqrt(4 - 4 * 0.036 * (40 - price))) / 0.072;
 const qLoss = qAt(28), qWin = qAt(60);
-const minATC = (() => { let q = 55; for (let i = 0; i < 40; i++) { const g = 0.024 * q ** 3 - q * q - 900; q -= g / (0.072 * q * q - 2 * q); } return q; })();
-const mcSlope = -1 + 0.024 * 35 - 900 / 1225;
+export const minATC = (() => { let q = 55; for (let i = 0; i < 40; i++) { const g = 0.024 * q ** 3 - q * q - 900; q -= g / (0.072 * q * q - 2 * q); } return q; })();
+export const mcSlope = -1 + 0.024 * 35 - 900 / 1225;
 
-export const figures = {
+export const baseFigures = {
   // Micro unit 1
   resources: cards([['Land', 'Anything from nature: soil, oil, water'], ['Labor', 'People’s time and effort'], ['Capital', 'Made tools: machines, buildings, vans'], ['Entrepreneurship', 'Bringing the others together and taking the risk']]),
   systems: table(['', 'Market', 'Command'], [['Who decides?', 'Buyers and sellers', 'The government'], ['Who owns resources?', 'Mostly private owners', 'Mostly the state'], ['What guides choices?', 'Prices and profit', 'A central plan']]),
   ppc: graph('A bowed-out production possibilities curve with efficient, inefficient and unattainable points', 'Phones', 'Cars', {
     lines: [line((q) => 85 * Math.sqrt(Math.max(0, 1 - (q / 85) ** 2)), 0, 85, 'd', 'PPC', { at: [80, 34] })],
-    points: [point(51, 68, { label: 'Efficient', side: 'right' }), point(35, 38, { label: 'Inefficient', side: 'right' }), point(76, 72, { label: 'Out of reach', side: 'top' })] }),
+    points: [point(51, 68, { label: 'Efficient', side: 'right' }), point(35, 38, { label: 'Inefficient', side: 'right' }), point(78, 84, { label: 'Out of reach', side: 'top' })] }),
   comparative: table(['In one day', 'Cakes', 'Pies', 'One pie costs'], [['Ana', '6', '3', '2 cakes'], ['Ben', '4', '4', '1 cake']], 'Ben gives up less for a pie, so Ben bakes pies and Ana bakes cakes. Any trade between 1 and 2 cakes per pie helps both.'),
   formulaNet: formula([['Economic cost', 'explicit cost + implicit cost'], ['Net benefit', 'total benefit − economic cost']], 'A concert worth $130 to you, with a $40 ticket and $60 of lost pay: 130 − 100 = $30. Go.'),
   marginal: graph('Marginal benefit falling and marginal cost rising, crossing at the best quantity', 'Dollars', 'Quantity', {

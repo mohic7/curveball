@@ -100,14 +100,14 @@ export default class Layers extends Component {
             boxSizing: 'border-box',
             background: '#0C0D16',
             color: '#E8E9F5',
-            fontFamily: 'Figtree, system-ui, sans-serif',
+            fontFamily: 'var(--text)',
             fontSize: '16px',
             lineHeight: '1.45',
           }}
         >
           <main style={{ maxWidth: '1280px', margin: '0 auto', boxSizing: 'border-box', padding: '28px var(--side) 40px' }}>
             <ViewTabs group="graphs" here="layers" />
-            <h1 style={{ margin: '20px 0 0', fontFamily: 'Gabarito, sans-serif', fontWeight: '700', fontSize: '42px', lineHeight: '1.05' }}>
+            <h1 style={{ margin: '20px 0 0', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '42px', lineHeight: '1.05' }}>
               Take the monopoly graph apart
             </h1>
             <p style={{ margin: '8px 0 0', fontSize: '18px', color: '#B4B8D6' }}>
@@ -211,7 +211,7 @@ export default class Layers extends Component {
                 </div>
               </section>
               <section aria-label="Layers" style={{ flex: '1 1 330px', minWidth: '0' }}>
-                <h2 style={{ margin: '0 0 6px', fontFamily: 'Gabarito, sans-serif', fontWeight: '700', fontSize: '24px' }}>
+                <h2 style={{ margin: '0 0 6px', fontFamily: 'var(--display)', fontWeight: '700', fontSize: '24px' }}>
                   Bottom to top
                 </h2>
                 <ol style={{ listStyle: 'none', margin: '0', padding: '0' }}>

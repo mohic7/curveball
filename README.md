@@ -5,10 +5,10 @@ Interactive AP Microeconomics and AP Macroeconomics: notes for every section, gr
 ## What's inside
 
 - **Cosmos, Spiral and Map:** three ways to explore all 78 sections. Students can branch their own ideas in the cosmos.
-- **Study:** notes for all 12 units, each with a figure, a common mistake and a check question. Students write their own notes beside each section.
-- **Graphs:** a supply and demand graph you can drag, a monopoly graph that comes apart in layers, and a profit heat map.
+- **Study:** notes for all 12 units, each with a figure, an analogy, a worked example, a line to remember, a common mistake and questions. Students write their own notes beside each section.
+- **Graphs:** 98 graphs sorted by topic, each drawn step by step and linked to the cosmos. Also a supply and demand graph you can drag, a monopoly graph that comes apart in layers, and a profit heat map.
 - **What if:** predict each link in a chain of linked macro graphs.
-- **Practice:** 10 build-the-graph problems, scored point by point.
+- **Practice:** 162 multiple-choice questions, 12 written questions with sample answers, 10 build-the-graph problems, and links to real exam questions sorted by topic.
 - **Notebook:** search, flashcards with spaced repetition, mistakes to revisit, and backup.
 
 Everything a student saves stays in their own browser. There are no accounts and no tracking.
@@ -47,9 +47,14 @@ Every later push to `main` updates the site by itself.
 | To change | Edit |
 |---|---|
 | Notes | `src/data/micro.js` and `src/data/macro.js` |
-| Figures | `src/data/figures.js` |
+| Analogies, examples and lines to remember | `src/data/extras.js` |
+| Figures | `src/data/figures.js` and `src/data/moreFigures.js` |
+| Which topics a graph belongs to | `src/data/library.js` |
+| Multiple-choice questions | `src/data/questions.js` |
+| Written questions | `src/data/frqs.js` |
+| Real exam links | `src/data/exams.js` |
 | Connections in the cosmos | `src/data/links.js` |
-| Practice problems | `src/data/practice.js` |
+| Build-the-graph problems | `src/data/practice.js` |
 | Colors and spacing | `src/styles.css` |
 
 After editing, run `npm run check`. It makes sure every section is complete and that marked points sit on their curves.

@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
 import Figure from '../components/Figure.jsx';
-import { playFor, sectionById, sections, unitById, unitsOf } from '../lib/course.js';
+import { Question, questionsFor } from '../components/Quiz.jsx';
+import { exams } from '../data/exams.js';
+import { extras } from '../data/extras.js';
+import { frqs } from '../data/frqs.js';
+import { graphsFor, playFor, sectionById, sections, unitById, unitsOf } from '../lib/course.js';
 import { newId, update, useStore } from '../lib/store.js';
 
-const parts = ['Remember', 'Common mistake', 'Check yourself'];
+const parts = ['Remember', 'Picture it', 'Common mistake', 'Check yourself'];
 
 export default function Study({ id }) {
   const saved = useStore();
@@ -11,18 +15,28 @@ export default function Study({ id }) {
   const unit = unitById[c.unitId];
   const [part, setPart] = useState(0);
   const [open, setOpen] = useState(false);
+  const [shown, setShown] = useState(null);
   const [mine, setMine] = useState(false);
   const [made, setMade] = useState('');
   const at = sections.indexOf(c);
   const done = saved.done.includes(c.id);
   const note = saved.notes[c.id] ?? '';
   const play = playFor(c.id);
+  const [like, example, line] = extras[c.id];
+  // The section's own figure first, then every other graph that helps.
+  const graphs = graphsFor(c.id);
+  const names = [c.figure, ...graphs.map((g) => g.key).filter((k) => k !== c.figure)];
+  const figure = names.includes(shown) ? shown : c.figure;
+  const info = graphs.find((g) => g.key === figure);
+  const written = frqs.find((f) => f.topics.includes(c.id));
+  const real = exams.some((e) => e.topics.includes(c.id));
   const doneHere = unit.sections.filter((s) => saved.done.includes(s.id)).length;
   const sheet = unit.sections.filter((s) => (saved.notes[s.id] ?? '').trim());
 
   useEffect(() => {
     setPart(0);
     setOpen(false);
+    setShown(null);
     setMade('');
     update((s) => ({ last: c.id, seen: { ...s.seen, [c.id]: { n: (s.seen[c.id]?.n ?? 0) + 1, t: Date.now() } } }));
   }, [c.id]);
@@ -145,7 +159,24 @@ export default function Study({ id }) {
             <article className="lesson" key={c.id}>
               <h2>{c.name}</h2>
               <p className="lead">{c.idea}</p>
-              <Figure name={c.figure} />
+              <Figure name={figure} />
+              {names.length > 1 && (
+                <label className="more-graphs">
+                  Graph
+                  <select value={figure} onChange={(e) => setShown(e.target.value)}>
+                    {names.map((k) => (
+                      <option key={k} value={k}>
+                        {graphs.find((g) => g.key === k)?.name ?? 'Summary'}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {info && (
+                <p className="see">
+                  {info.see} <a href={`#/graph-library/${info.key}`}>Draw it step by step</a>
+                </p>
+              )}
               {play && (
                 <p className="play">
                   <a href={play.href}>{play.text}</a>
@@ -166,14 +197,30 @@ export default function Study({ id }) {
                     ))}
                   </ul>
                 )}
-                {part === 1 && <p>{c.slip}</p>}
-                {part === 2 && (
+                {part === 1 && (
+                  <>
+                    <h3>Think of it like this</h3>
+                    <p>{like}</p>
+                    <h3>For example</h3>
+                    <p>{example}</p>
+                    <p className="hook">{line}</p>
+                  </>
+                )}
+                {part === 2 && <p>{c.slip}</p>}
+                {part === 3 && (
                   <>
                     <p>{c.ask}</p>
                     <button className="button quiet" aria-expanded={open} onClick={() => setOpen(!open)}>
                       {open ? 'Hide the answer' : 'Show the answer'}
                     </button>
                     {open && <p className="answer">{c.answer}</p>}
+                    {questionsFor(c.id).map((q) => (
+                      <Question key={q.key} q={q} />
+                    ))}
+                    <p className="row">
+                      {written && <a href={`#/write/${written.id}`}>Try a written question</a>}
+                      {real && <a href={`#/exams/${c.id}`}>See real exam questions on this</a>}
+                    </p>
                   </>
                 )}
               </div>

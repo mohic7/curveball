@@ -1,4 +1,4 @@
-import { figures } from '../data/figures.js';
+import { figures } from '../data/moreFigures.js';
 
 const colour = { d: '#7da6ff', s: '#d3a6ff', c: '#6fd3ee', k: '#f0a6d8', w: '#e8e9f5' };
 const fill = { d: '#2f4a8f', s: '#5b3d8c', k: '#e8a9d6' };
@@ -28,6 +28,33 @@ function lineEnd(l) {
   const steps = Array.from({ length: 121 }, (_, i) => l.from + ((l.to - l.from) * i) / 120).filter((q) => l.f(q) >= -0.5 && l.f(q) <= 101);
   const q = l.end === 'start' ? steps[0] : steps[steps.length - 1];
   return { x: X(q) + 7, y: Y(l.f(q)) + 4, a: 'start' };
+}
+
+// Leaves out the parts that come after this step, so a graph can be drawn one piece at a time.
+const partial = (g, n) => {
+  const s = stepsOf(g)[n];
+  return { ...g, lines: g.lines.slice(0, s.lines), ...(s.marks ? {} : { points: [], texts: [], marks: [], drops: [], arrows: [] }), areas: s.areas ? g.areas : [] };
+};
+const say = {
+  D: 'demand (D)', S: 'supply (S)', MR: 'marginal revenue (MR)', MC: 'marginal cost (MC)', ATC: 'average total cost (ATC)', AVC: 'average variable cost (AVC)',
+  AD: 'aggregate demand (AD)', SRAS: 'short-run aggregate supply (SRAS)', LRAS: 'long-run aggregate supply (LRAS), straight up at full employment', MRP: 'marginal revenue product (MRP)',
+  MRC: 'marginal resource cost (MRC)', MSB: 'marginal social benefit (MSB)', MSC: 'marginal social cost (MSC)', MPB: 'marginal private benefit (MPB)', MPC: 'marginal private cost (MPC)',
+  MD: 'money demand (MD)', MS: 'money supply (MS), straight up', SRPC: 'the short-run Phillips curve (SRPC)', LRPC: 'the long-run Phillips curve (LRPC), straight up', TR: 'total revenue (TR)',
+  MB: 'marginal benefit (MB)', PPC: 'the production possibilities curve (PPC)', TP: 'total product (TP)', MP: 'marginal product (MP)', AP: 'average product (AP)',
+  TC: 'total cost (TC)', TVC: 'total variable cost (TVC)', TFC: 'total fixed cost (TFC), flat', LRAC: 'long-run average cost (LRAC)', 'P = MR': 'the firm’s demand, flat at the market price (P = MR)',
+};
+export function stepsOf(g) {
+  if (g.type === 'pair') return [...stepsOf(g.left).map((s) => ({ ...s, side: 0 })), ...stepsOf(g.right).map((s) => ({ ...s, side: 1 }))];
+  const out = [{ lines: 0, text: `Draw two axes. Write “${g.y}” going up and “${g.x}” going across.` }];
+  g.lines.forEach((l, i) => l.label && out.push({ lines: i + 1, text: `Draw ${say[l.label] ?? l.label}${l.dash ? ', the starting curve' : ''}.` }));
+  if (g.points?.length || g.texts?.length || g.drops?.length || g.arrows?.length) {
+    const names = [...new Set([...(g.points ?? []).flatMap((p) => [p.xl, p.yl]), ...(g.marks ?? []).map((m) => m[1])].filter(Boolean))];
+    out.push({ lines: g.lines.length, marks: true, text: names.length ? `Mark the key points and label them: ${names.join(', ')}.` : 'Mark the key points.' });
+  }
+  if (g.areas?.length) out.push({ lines: g.lines.length, marks: true, areas: true, text: 'Shade the areas that matter.' });
+  // Text that sits on shading waits for the shading.
+  out[out.length - 1].lines = g.lines.length;
+  return out;
 }
 
 function Graph({ g }) {
@@ -144,10 +171,25 @@ function Graph({ g }) {
   );
 }
 
-export default function Figure({ name }) {
+export default function Figure({ name, step }) {
   const g = figures[name];
   if (!g) return null;
-  if (g.type === 'graph') return <Graph g={g} />;
+  if (g.type === 'graph') return <Graph g={step === undefined ? g : partial(g, step)} />;
+  if (g.type === 'pair') {
+    const n = stepsOf(g.left).length;
+    const left = step === undefined || step >= n ? g.left : partial(g.left, step);
+    const right = step === undefined ? g.right : step < n ? null : partial(g.right, step - n);
+    return (
+      <div className="two" role="group" aria-label={g.alt}>
+        {[left, right].map((x, i) => (
+          <figure key={i}>
+            <figcaption>{(i ? g.right : g.left).title}</figcaption>
+            {x ? <Graph g={x} /> : <div className="graph blank" />}
+          </figure>
+        ))}
+      </div>
+    );
+  }
   if (g.type === 'formula')
     return (
       <div className="panel">

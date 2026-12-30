@@ -1,0 +1,132 @@
+// Original free-response questions with sample answers. One per unit.
+// parts: [question, [[point earned for, sample answer], …]]     figures: shown with the answers
+export const frqs = [
+  { id: 'micro-1', course: 'Micro', unit: 1, name: 'Two bakers and a trade', topics: ['micro-1.3', 'micro-1.4', 'micro-1.5'], figures: [],
+    setup: 'In one day, Nia can make 12 loaves or 6 cakes. Theo can make 8 loaves or 8 cakes. Each has a constant opportunity cost.',
+    parts: [
+      ['Who has the absolute advantage in loaves? Explain.', [['Names Nia and compares output', 'Nia. She can make 12 loaves in a day and Theo can make 8.']]],
+      ['Calculate Nia’s opportunity cost of one cake. Show your work.', [['Correct number with work', '12 loaves ÷ 6 cakes = 2 loaves per cake.']]],
+      ['Who should specialize in cakes? Explain using opportunity cost.', [['Names Theo and compares both opportunity costs', 'Theo. A cake costs him 8 ÷ 8 = 1 loaf, which is less than the 2 loaves it costs Nia.']]],
+      ['They agree to trade 1 cake for 1.5 loaves. Is this good for both? Explain.', [['Says yes and places the price between the two costs', 'Yes. Theo gets 1.5 loaves for a cake that cost him 1. Nia pays 1.5 loaves for a cake that would cost her 2.']]],
+      ['Theo buys a better oven that doubles only his cake output. What happens to his opportunity cost of one loaf?', [['Says it rises', 'It rises from 1 cake to 2 cakes, because he now gives up 16 cakes to make 8 loaves.']]],
+    ] },
+  { id: 'micro-2', course: 'Micro', unit: 2, name: 'A tax on energy drinks', topics: ['micro-2.6', 'micro-2.8', 'micro-2.3'], figures: ['tax'],
+    setup: 'The market for energy drinks is competitive. Demand is P = 90 − 0.8Q and supply is P = 10 + 0.8Q, where P is in cents. The government then charges sellers a tax of 20 cents per can.',
+    parts: [
+      ['Find the equilibrium price and quantity before the tax.', [['Both numbers correct', 'Set 90 − 0.8Q = 10 + 0.8Q. Then 80 = 1.6Q, so Q = 50 and P = 50 cents.']]],
+      ['Draw the market. Show the quantity after the tax, the price buyers pay and the price sellers keep.', [['Supply shifts up by 20 and the new quantity is lower', 'The quantity falls to 37.5, where demand is 20 cents above the original supply curve.'], ['Both prices are marked at the new quantity', 'Buyers pay 60 cents and sellers keep 40 cents.']]],
+      ['Calculate the tax revenue. Show your work.', [['Correct number with work', '20 cents × 37.5 = 750 cents, or $7.50.']]],
+      ['Calculate the deadweight loss. Show your work.', [['Correct number with work', '½ × 20 × (50 − 37.5) = 125 cents, or $1.25.']]],
+      ['Suppose demand were less elastic. Would the drop in quantity be larger, smaller or the same? Explain.', [['Says smaller and explains', 'Smaller. Buyers would react less to the higher price.']]],
+    ] },
+  { id: 'micro-3', course: 'Micro', unit: 3, name: 'A candle maker in a competitive market', topics: ['micro-3.5', 'micro-3.6', 'micro-3.7', 'micro-3.2'], figures: ['pcProfit', 'entry'],
+    setup: 'Glow is one of many firms selling identical candles in a perfectly competitive, constant-cost industry. The market price is $60 and Glow is earning positive economic profit.',
+    parts: [
+      ['Draw side-by-side graphs for the market and for Glow. Show the market price and quantity, and Glow’s output and profit.', [['Market graph with supply, demand, price and quantity', 'Supply and demand cross at the $60 price.'], ['Glow’s demand is a flat line at the market price, labeled P = MR', 'The line runs straight across from the market’s price.'], ['Output is where MR = MC, and profit is the box down to ATC', 'At q*, ATC is below $60. The box runs from the axis to q*, between price and ATC.']]],
+      ['Glow’s rent rises. In the short run, what happens to its output? Explain.', [['Says no change because MC does not change', 'It stays the same. Rent is a fixed cost, so marginal cost does not change, and MR still equals MC at the same quantity.']]],
+      ['With no other change, what happens to the number of firms and the market price in the long run? Explain.', [['Links profit to entry', 'Economic profit attracts new firms.'], ['Links entry to supply and price', 'Entry shifts market supply right, so the price falls until it equals the lowest ATC and economic profit is zero.']]],
+      ['Is the long-run outcome allocatively efficient? Explain.', [['Says yes because P = MC', 'Yes. Price equals marginal cost, so the last candle is worth exactly what it costs to make.']]],
+    ] },
+  { id: 'micro-4', course: 'Micro', unit: 4, name: 'The only ferry to the island', topics: ['micro-4.2', 'micro-4.3', 'micro-6.4', 'micro-4.1'], figures: ['monopoly', 'monopolyTaxes'],
+    setup: 'One company runs the only ferry to an island. It charges a single price and is earning positive economic profit.',
+    parts: [
+      ['Draw a graph of the ferry company. Show its quantity and price, its profit and the deadweight loss.', [['Downward-sloping demand with MR below it', 'MR starts at the same point as demand and falls faster.'], ['Quantity where MR = MC', 'Label it Qm.'], ['Price read from the demand curve at Qm', 'Go up from Qm to demand, then across to the axis for Pm.'], ['Profit box between Pm and ATC at Qm', 'ATC must be below Pm at that quantity.'], ['Deadweight loss between demand and MC, from Qm to the efficient quantity', 'The triangle points toward the place where demand meets MC.']]],
+      ['At Qm, is demand elastic, inelastic or unit elastic? Explain.', [['Says elastic because MR is positive', 'Elastic. MC is positive, so MR is positive at Qm, and MR is positive only where demand is elastic.']]],
+      ['The town charges the company a yearly license fee. What happens to the price of a ticket? Explain.', [['Says no change because MC does not change', 'Nothing. The fee is a fixed cost. MR and MC are unchanged, so Qm and Pm stay the same and only profit falls.']]],
+      ['The company begins to charge every rider exactly what the trip is worth to them. What happens to consumer surplus and to deadweight loss?', [['Consumer surplus is zero', 'It falls to zero, because everyone pays their maximum.'], ['Deadweight loss is zero', 'It falls to zero, because the company now sells up to the quantity where demand meets MC.']]],
+      ['A bridge to the island opens. Does demand for the ferry become more or less elastic?', [['Says more elastic because of a new substitute', 'More elastic. Riders now have a close substitute.']]],
+    ] },
+  { id: 'micro-5', course: 'Micro', unit: 5, name: 'One employer in a small town', topics: ['micro-5.1', 'micro-5.3', 'micro-5.4'], figures: ['monopsony', 'monopsonyMin'],
+    setup: 'A cannery is the only employer in a small town. It sells its cans in a perfectly competitive market.',
+    parts: [
+      ['Draw the cannery’s labor market. Show how many workers it hires and the wage it pays.', [['MRC is above an upward-sloping supply curve', 'Hiring one more worker means paying all workers more.'], ['Hires where MRP = MRC', 'Label it Lm.'], ['Wage read from the supply curve at Lm', 'Go down from the crossing to supply, then across to Wm.']]],
+      ['Compared with a competitive labor market, are its wage and employment higher or lower?', [['Both lower', 'Both are lower. A competitive market would settle where MRP meets supply.']]],
+      ['The price of canned fish rises. What happens to the number of workers hired? Explain.', [['Links price to MRP to hiring', 'It rises. A higher price raises MRP (MP × price), so MRP meets MRC at a larger number of workers.']]],
+      ['Explain how a minimum wage could raise employment here.', [['Says the minimum wage makes MRC flat', 'Up to the point where it meets supply, the firm pays the same wage to each new worker, so MRC equals the wage. That is lower than before, so it hires more.']]],
+    ] },
+  { id: 'micro-6', course: 'Micro', unit: 6, name: 'Honey and the neighbors', topics: ['micro-6.1', 'micro-6.2', 'micro-6.3'], figures: ['positiveExternality'],
+    setup: 'Beekeepers sell honey in a competitive market. Their bees also pollinate nearby farms at no charge.',
+    parts: [
+      ['Is this a positive or a negative externality? Explain.', [['Says positive and identifies the third party', 'Positive. Farmers benefit, and they are neither buyers nor sellers of honey.']]],
+      ['Draw the market. Show the market quantity, the socially efficient quantity and the deadweight loss.', [['MSB is above MPB and the efficient quantity is where MSB = MSC', 'The efficient quantity is to the right of the market quantity.'], ['Deadweight loss points at the efficient quantity', 'It lies between MSB and MSC, from the market quantity to the efficient one.']]],
+      ['Name a policy that could bring the efficient quantity, and say how large it should be.', [['Per-unit subsidy equal to the external benefit', 'A per-unit subsidy equal to the marginal external benefit, which is the vertical distance between MSB and MPB.']]],
+      ['A beekeeper says honey is a public good because it helps everyone. Is it? Explain.', [['Says no and uses rival or excludable', 'No. A jar one person eats cannot be eaten by another, so it is rival. Sellers can also refuse anyone who does not pay, so it is excludable.']]],
+    ] },
+
+  { id: 'macro-1', course: 'Macro', unit: 1, name: 'Tractors or televisions', topics: ['macro-1.2', 'macro-1.3'], figures: ['ppcRecession', 'ppcGrowth'],
+    setup: 'A country makes tractors, which are capital goods, and televisions, which are consumer goods. Its resources are not equally good at making both.',
+    parts: [
+      ['Draw its production possibilities curve. Mark a point A for an economy in recession.', [['Bowed-out curve with both axes labeled', 'Tractors on one axis and televisions on the other.'], ['A is inside the curve', 'Resources are idle, so output is below what is possible.']]],
+      ['Explain why the curve is bowed out.', [['Refers to resources that are not equally suited', 'As more televisions are made, the country must use resources that are better at making tractors, so the opportunity cost keeps rising.']]],
+      ['The country moves along its curve toward more tractors. What happens to the curve over time?', [['Says it shifts out because of more capital', 'It shifts outward. More tractors mean more capital, so the country can produce more later.']]],
+      ['A tractor costs this country 4 televisions and costs its neighbor 7 televisions. Who should export tractors, and what price would help both?', [['Names the lower opportunity cost and gives a price between 4 and 7', 'This country, because it gives up less. Any price between 4 and 7 televisions works, such as 5.']]],
+    ] },
+  { id: 'macro-2', course: 'Macro', unit: 2, name: 'Reading the numbers', topics: ['macro-2.3', 'macro-2.4', 'macro-2.6', 'macro-2.5'], figures: ['formulaUnemployment', 'formulaDeflator'],
+    setup: 'In year 2, a country has nominal GDP of $550 billion and a GDP deflator of 110. Year 1 is the base year, and its nominal GDP was $480 billion. In year 2, 190 million people are employed, 10 million are unemployed and 60 million are not in the labor force.',
+    parts: [
+      ['Calculate real GDP in year 2. Show your work.', [['Correct number with work', '550 ÷ 1.10 = $500 billion.']]],
+      ['Did output grow between year 1 and year 2? Explain with numbers.', [['Compares real GDP in both years', 'Yes. In the base year real GDP equals nominal GDP, so it rose from $480 billion to $500 billion.']]],
+      ['Calculate the unemployment rate in year 2. Show your work.', [['Correct number with work', '10 ÷ (190 + 10) × 100 = 5%.']]],
+      ['Two million unemployed people stop looking for work. What happens to the unemployment rate? Explain.', [['Says it falls and explains', 'It falls to about 4%. They leave both the unemployed and the labor force: 8 ÷ 198.']]],
+      ['Prices rose more than anyone expected. Does this help or hurt someone repaying a fixed-rate loan? Explain.', [['Says helps and refers to real value', 'It helps. The payments are fixed in dollars, and each dollar buys less, so the real cost of the loan falls.']]],
+    ] },
+  { id: 'macro-3', course: 'Macro', unit: 3, name: 'Closing a recessionary gap', topics: ['macro-3.5', 'macro-3.2', 'macro-3.7', 'macro-3.8'], figures: ['recessionaryGap', 'fiscal', 'selfAdjust'],
+    setup: 'Real GDP is $700 billion and full-employment output is $900 billion. The marginal propensity to consume is 0.8.',
+    parts: [
+      ['Draw a graph of AD, SRAS and LRAS. Show current output and price level, and full-employment output.', [['Axes labeled price level and real GDP, with AD and SRAS', 'AD slopes down and SRAS slopes up.'], ['Current output and price level where AD meets SRAS', 'Label them Y₁ and PL₁.'], ['Vertical LRAS to the right of Y₁', 'It stands at Yf.']]],
+      ['Calculate the smallest rise in government spending that would close the gap. Show your work.', [['Multiplier is 5', '1 ÷ (1 − 0.8) = 5.'], ['Change is $40 billion', 'The gap is 900 − 700 = $200 billion, and 200 ÷ 5 = $40 billion.']]],
+      ['Suppose the government cut taxes instead. Would the cut be larger, smaller or the same as your answer? Explain.', [['Says larger and explains', 'Larger. People save part of a tax cut, so the tax multiplier is smaller: 0.8 ÷ 0.2 = 4. The cut would be $50 billion.']]],
+      ['On your graph, show the effect of the spending. What happens to the price level?', [['AD shifts right and the price level rises', 'AD shifts right along SRAS, so both output and the price level rise.']]],
+      ['Now suppose there is no policy. Explain how the economy returns to full employment.', [['Wages and input prices fall', 'High unemployment pushes nominal wages down.'], ['SRAS shifts right', 'Lower costs shift SRAS right until output is back at Yf, with a lower price level.']]],
+    ] },
+  { id: 'macro-4', course: 'Macro', unit: 4, name: 'The central bank fights inflation', topics: ['macro-4.6', 'macro-4.1', 'macro-4.2'], figures: ['reservesRate'],
+    setup: 'Inflation is above target. Banks hold ample reserves.',
+    parts: [
+      ['Name a specific action the central bank should take.', [['An action that fits ample reserves', 'Raise the interest rate it pays on reserves (its administered rates).']]],
+      ['Draw the reserve market. Show how this action changes the policy rate.', [['Vertical supply crossing the flat part of demand, with axes labeled', 'The policy rate goes on the vertical axis and the quantity of reserves on the horizontal one.'], ['The flat part of demand moves up and the policy rate rises', 'Supply does not move.']]],
+      ['What happens to the price of bonds that people already own? Explain.', [['Says it falls and explains', 'It falls. New bonds pay more, so old ones sell only at a lower price.']]],
+      ['Explain how the action changes real GDP and the price level in the short run.', [['Links rates to spending to AD', 'Higher rates reduce investment and interest-sensitive consumption, so AD shifts left.'], ['Both fall', 'Real GDP and the price level are lower than they would have been.']]],
+    ] },
+  { id: 'macro-5', course: 'Macro', unit: 5, name: 'Borrowing to spend', topics: ['macro-5.2', 'macro-5.5', 'macro-5.4', 'macro-5.6'], figures: ['phillipsPair', 'crowdingOut'],
+    setup: 'An economy is in long-run equilibrium. The government increases spending and pays for it by borrowing.',
+    parts: [
+      ['Draw the short-run and long-run Phillips curves. Mark the starting point A, and mark B for the short run after the spending.', [['Both curves drawn and labeled, with A where they cross', 'Inflation is on the vertical axis and unemployment on the horizontal one.'], ['B is up and to the left on the same short-run curve', 'AD rises, so inflation is higher and unemployment is lower.']]],
+      ['Draw the loanable funds market. Show the effect of the borrowing on the real interest rate.', [['Demand shifts right and the real rate rises', 'The vertical axis must say real interest rate. Another common way is to shift supply left, because public saving falls.']]],
+      ['What happens to private investment? Explain.', [['Says it falls because of the higher real rate', 'It falls. Borrowing costs more, so some projects are no longer worth doing.']]],
+      ['How could this affect long-run growth?', [['Links lower investment to less capital and slower growth', 'Less investment means the capital stock grows more slowly, and so does potential output.']]],
+    ] },
+  { id: 'macro-6', course: 'Macro', unit: 6, name: 'Higher rates and the krona', topics: ['macro-6.3', 'macro-6.4', 'macro-6.5', 'macro-6.6', 'macro-6.1'], figures: ['forexShift', 'netExportsAD'],
+    setup: 'Sweden’s currency is the krona, and exchange rates are flexible. Sweden’s real interest rate rises compared with the rest of Europe.',
+    parts: [
+      ['Will Sweden have a capital inflow or outflow? Explain.', [['Says inflow and refers to higher returns', 'An inflow. Savers abroad earn more by buying Swedish assets.']]],
+      ['Draw the market for kronor, priced in euros. Show the effect.', [['Axes labeled euros per krona and quantity of kronor', 'The units matter.'], ['Demand shifts right and the krona appreciates', 'Foreign savers need kronor to buy Swedish assets. A fall in supply is also reasonable.']]],
+      ['What happens to Sweden’s net exports? Explain.', [['Says they fall and explains', 'They fall. Swedish goods cost more for foreigners, and imports are cheaper for Swedes.']]],
+      ['Sweden’s capital and financial account moves toward a surplus. What happens to its current account?', [['Says it moves toward a deficit', 'It moves toward a deficit of the same size, because the two accounts add to zero.']]],
+    ] },
+];
+
+// What costs students points, in our own words, from the College Board’s 2025 Chief Reader Reports (set 1).
+export const tips = {
+  Micro: [
+    'Label everything, and draw a monopoly’s MR below a downward-sloping demand curve.',
+    'Read a monopoly’s price from demand, not from MR.',
+    'Deadweight loss sits between demand and MC. ATC has nothing to do with it.',
+    'The efficient quantity is where demand meets MC, not where ATC is lowest.',
+    'Check whether a price control binds before you say what it does.',
+    'In a payoff matrix, quote the two numbers you compared.',
+    'Explain the steps. A higher product price raises MRP, and that raises hiring.',
+  ],
+  Macro: [
+    'Write currency units on the exchange rate axis.',
+    'With ample reserves, change the rate paid on reserves. Bond sales belong to limited reserves.',
+    'Draw the graph the question names. A reserve market is not a money market.',
+    'Say why SRAS moves back: wages and other input costs change.',
+    'For an output gap, divide by the multiplier, and check whether spending should rise or fall.',
+    'The capital and financial account is one account, and it balances the current account.',
+    'Name the piece of AD that changed, such as investment, before you say output changes.',
+  ],
+};
+export const tipSource = {
+  Micro: 'https://apcentral.collegeboard.org/media/pdf/ap25-cr-report-microeconomics-set-1.pdf',
+  Macro: 'https://apcentral.collegeboard.org/media/pdf/ap25-cr-report-macroeconomics-set-1.pdf',
+};

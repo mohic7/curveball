@@ -13,7 +13,9 @@ const empty = {
   myCards: [], // { id, q, a }
   cards: {}, // card id -> { box, due }
   mistakes: {}, // key -> { name, href, n }
-  exam: { Micro: '2027-05-04', Macro: '' },
+  quiz: {}, // question key -> true or false, from the latest try
+  written: {}, // free-response id -> { text: [], points: [] }
+  exam: { Micro: '2027-05-04', Macro: '2027-05-07' },
   last: 'micro-2.1',
 };
 
@@ -24,7 +26,7 @@ const tidy = (raw) => {
     const v = raw?.[key];
     if (v !== undefined && v !== null && typeof v === typeof empty[key] && Array.isArray(v) === Array.isArray(empty[key])) out[key] = v;
   }
-  out.exam = { ...empty.exam, ...out.exam };
+  out.exam = { Micro: out.exam.Micro || empty.exam.Micro, Macro: out.exam.Macro || empty.exam.Macro };
   return out;
 };
 

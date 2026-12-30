@@ -10,9 +10,19 @@ const groups = {
   graphs: [
     'Ways to explore a graph',
     [
+      ['graph-library', 'All graphs'],
       ['graphs', 'Move it'],
       ['layers', 'Take it apart'],
       ['heat-map', 'Heat map'],
+    ],
+  ],
+  practice: [
+    'Ways to practice',
+    [
+      ['practice', 'Questions'],
+      ['write', 'Written answers'],
+      ['draw', 'Draw the graph'],
+      ['exams', 'Real exams'],
     ],
   ],
 };
